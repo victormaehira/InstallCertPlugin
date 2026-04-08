@@ -68,13 +68,95 @@ enum TokenRegistration {
         let subjectSummary = SecCertificateCopySubjectSummary(certificate) as String? ?? "(desconhecido)"
         NSLog("Registrando certificado no token: %@", subjectSummary)
 
+        ensureExtensionRegistered()
+
         try registerTokenConfiguration(certificate: certificate)
 
         NSLog("Certificado registrado com sucesso via CryptoTokenKit")
     }
 
+    /// Registra a extensao CryptoTokenKit no sistema via pluginkit,
+    /// necessario quando o app e executado fora de /Applications (ex.: via Xcode).
+     private static func ensureExtensionRegistered() {
+        if TKTokenDriver.Configuration.driverConfigurations[extensionBundleID] != nil {
+            NSLog("Extensao ja registrada no sistema")
+            return
+        }
+
+        let appURL = Bundle.main.bundleURL
+
+        // Forca o registro do app bundle no Launch Services para que
+        // o macOS descubra as extensoes embutidas
+        let lsregisterPath = "/System/Library/Frameworks/CoreServices.framework" +
+            "/Versions/A/Frameworks/LaunchServices.framework" +
+            "/Versions/A/Support/lsregister"
+        runProcess(lsregisterPath, ["-f", appURL.path])
+
+        guard let pluginsURL = Bundle.main.builtInPlugInsURL else {
+            NSLog("BuiltInPlugIns URL nao encontrada")
+            return
+        }
+
+        let appexURL = pluginsURL.appendingPathComponent("CertTokenExtension.appex")
+        guard FileManager.default.fileExists(atPath: appexURL.path) else {
+            NSLog("CertTokenExtension.appex nao encontrada em: %@", appexURL.path)
+            return
+        }
+
+        NSLog("Registrando extensao via pluginkit: %@", appexURL.path)
+        runProcess("/usr/bin/pluginkit", ["-a", appexURL.path])
+        runProcess("/usr/bin/pluginkit", ["-e", "use", "-i", extensionBundleID])
+
+        Thread.sleep(forTimeInterval: 3.0)
+    }
+
+    private static func runProcess(_ path: String, _ arguments: [String]) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = arguments
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = pipe
+
+        do {
+            try process.run()
+            process.waitUntilExit()
+            let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            NSLog("%@ %@ -> exit code: %d output: %@",
+                  (path as NSString).lastPathComponent,
+                  arguments.joined(separator: " "),
+                  process.terminationStatus,
+                  output)
+        } catch {
+            NSLog("Falha ao executar %@: %@", path, error.localizedDescription)
+        }
+    }
+    private static func runPluginKit(_ arguments: [String]) {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/pluginkit")
+        process.arguments = arguments
+
+        do {
+            try process.run()
+            process.waitUntilExit()
+            NSLog("pluginkit %@ -> exit code: %d", arguments.joined(separator: " "), process.terminationStatus)
+        } catch {
+            NSLog("Falha ao executar pluginkit: %@", error.localizedDescription)
+        }
+    }
+
     private static func registerTokenConfiguration(certificate: SecCertificate) throws {
-        let configs = TKTokenDriver.Configuration.driverConfigurations
+        var configs = TKTokenDriver.Configuration.driverConfigurations
+
+        for attempt in 1...5 where configs[extensionBundleID] == nil {
+            NSLog("Driver nao encontrado (tentativa %d/5), aguardando...", attempt)
+            Thread.sleep(forTimeInterval: 3.0)
+            configs = TKTokenDriver.Configuration.driverConfigurations
+        }
+
+        let availableDrivers = configs.keys.joined(separator: ", ")
+        NSLog("Drivers disponiveis: %@", availableDrivers.isEmpty ? "(nenhum)" : availableDrivers)
+
         guard let driverConfig = configs[extensionBundleID] else {
             throw RegistrationError.driverNotFound
         }

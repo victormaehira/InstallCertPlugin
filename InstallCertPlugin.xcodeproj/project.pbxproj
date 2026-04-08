@@ -6,11 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
-
 /* Begin PBXBuildFile section */
+		795133B72F86C374001B2366 /* CryptoTokenKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 795133B62F86C374001B2366 /* CryptoTokenKit.framework */; };
 		79FBCC0B2F858B0100E7829D /* CertTokenExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 79FBCC012F858B0100E7829D /* CertTokenExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
-
 
 /* Begin PBXContainerItemProxy section */
 		79FBCC0D2F858B0100E7829D /* PBXContainerItemProxy */ = {
@@ -21,7 +20,6 @@
 			remoteInfo = CertTokenExtension;
 		};
 /* End PBXContainerItemProxy section */
-
 
 /* Begin PBXCopyFilesBuildPhase section */
 		79FBCC0A2F858B0100E7829D /* Embed Foundation Extensions */ = {
@@ -38,6 +36,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		795133B62F86C374001B2366 /* CryptoTokenKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CryptoTokenKit.framework; path = System/Library/Frameworks/CryptoTokenKit.framework; sourceTree = SDKROOT; };
 		79FBAB5B2F85826D00E7829D /* InstallCertPlugin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstallCertPlugin.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		79FBCC012F858B0100E7829D /* CertTokenExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CertTokenExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -67,17 +66,27 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				795133B72F86C374001B2366 /* CryptoTokenKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		795133B52F86C374001B2366 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				795133B62F86C374001B2366 /* CryptoTokenKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		79FBAB522F85826D00E7829D = {
 			isa = PBXGroup;
 			children = (
 				79FBAB5D2F85826D00E7829D /* InstallCertPlugin */,
 				79FBCC022F858B0100E7829D /* CertTokenExtension */,
+				795133B52F86C374001B2366 /* Frameworks */,
 				79FBAB5C2F85826D00E7829D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -208,7 +217,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
 
 /* Begin PBXTargetDependency section */
 		79FBCC0C2F858B0100E7829D /* PBXTargetDependency */ = {
@@ -349,10 +357,9 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z6T3RMUBYY;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -382,10 +389,9 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Z6T3RMUBYY;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -408,14 +414,15 @@
 		79FBCC082F858B0100E7829D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "CertTokenExtension/CertTokenExtension.entitlements";
+				CODE_SIGN_ENTITLEMENTS = CertTokenExtension/CertTokenExtension.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SY9CHW6UF7;
+				DEVELOPMENT_TEAM = Z6T3RMUBYY;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "CertTokenExtension/Info.plist";
+				INFOPLIST_FILE = CertTokenExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CertTokenExtension;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -435,14 +442,15 @@
 		79FBCC092F858B0100E7829D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = "CertTokenExtension/CertTokenExtension.entitlements";
+				CODE_SIGN_ENTITLEMENTS = CertTokenExtension/CertTokenExtension.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = SY9CHW6UF7;
+				DEVELOPMENT_TEAM = Z6T3RMUBYY;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "CertTokenExtension/Info.plist";
+				INFOPLIST_FILE = CertTokenExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CertTokenExtension;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (

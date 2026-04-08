@@ -46,16 +46,22 @@ struct ContentView: View {
         isProcessing = true
         statusMessage = nil
 
-        do {
-            try TokenRegistration.registerIfPossible()
-            statusMessage = "Certificado instalado com sucesso!"
-            isError = false
-        } catch {
-            statusMessage = error.localizedDescription
-            isError = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            do {
+                try TokenRegistration.registerIfPossible()
+                DispatchQueue.main.async {
+                    statusMessage = "Certificado instalado com sucesso!"
+                    isError = false
+                    isProcessing = false
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    statusMessage = error.localizedDescription
+                    isError = true
+                    isProcessing = false
+                }
+            }
         }
-
-        isProcessing = false
     }
 }
 
